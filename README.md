@@ -53,3 +53,5 @@ Run the standard TripoSR entry point in its configured Python environment.
 ```text
 python scripts/mesh.py "<TripoSR>/run.py" work/lamp.png work/mesh --python "<TripoSR Python>"
 ```
+
+For a compatible custom runner that accepts `--out` and `--resolution` and writes a stem-matched PLY, pass its script path with `--ply` and use the printed output path for staging.
