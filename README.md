@@ -23,3 +23,7 @@ git clone https://github.com/prp-e/short-3d-animation-skill.git
 > Use $short-3d-animation-skill with my photo to make a 45-second story about an illustrator rediscovering her craft, with a female English narrator and captions.
 
 > Use $short-3d-animation-skill to explain why a lamp casts a shadow in 20 seconds, generating all the references and using a male narrator.
+
+## Setup
+
+The helpers use portable Python paths and argument lists so they can run wherever compatible builds of the dependencies are available.
