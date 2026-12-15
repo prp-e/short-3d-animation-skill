@@ -83,3 +83,34 @@ def shot(scene, name, first, last, start, end, focus, lens, aperture=4):
     if first == scene.frame_start:
         scene.camera = cam
     return cam
+
+
+def bind_skin(mesh, rig, influences):
+    """Bind a fresh organic mesh using one bone-to-weight mapping per vertex."""
+    from math import isfinite
+    if mesh.type != "MESH" or rig.type != "ARMATURE":
+        raise TypeError("Expected a mesh and an armature")
+    if len(influences) != len(mesh.data.vertices):
+        raise ValueError("Supply weights for every vertex")
+    names = {bone.name for bone in rig.data.bones if bone.use_deform}
+    if names.intersection(mesh.vertex_groups.keys()) or any(
+            mod.type == "ARMATURE" for mod in mesh.modifiers):
+        raise ValueError("Preserve existing bindings or work on an unbound copy")
+    used = set()
+    for row in influences:
+        if not row.keys() <= names:
+            raise ValueError("Weight references an unknown or non-deforming bone")
+        if (any(not isfinite(w) or w < 0 for w in row.values()) or
+                not 0 < sum(row.values()) < float("inf")):
+            raise ValueError("Each vertex needs finite, nonnegative weights with a positive sum")
+        used.update(row)
+    groups = {name: mesh.vertex_groups.new(name=name) for name in sorted(used)}
+    for index, row in enumerate(influences):
+        total = sum(row.values())
+        for name, value in row.items():
+            if value:
+                groups[name].add([index], value / total, "REPLACE")
+    modifier = mesh.modifiers.new("Skin", "ARMATURE")
+    modifier.object = rig
+    modifier.use_deform_preserve_volume = True
+    return modifier
