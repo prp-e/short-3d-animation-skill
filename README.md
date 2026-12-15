@@ -88,3 +88,7 @@ To export the captions without rendering, run `python scripts/story.py examples/
 ## Tests
 
 Run `python -m unittest discover -s tests` to check cue boundaries, subtitle timing and simulated runner calls in paths containing spaces without downloading any models.
+
+## Limitations
+
+A single image leaves hidden surfaces uncertain, so inspect side views and rebuild missing geometry before animating wide turns.
