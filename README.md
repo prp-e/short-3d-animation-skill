@@ -47,3 +47,9 @@ The included [timeline](examples/story.json) specifies the resolution, frame rat
 Run these examples from the repository root with a new work directory, replacing quoted placeholders with local paths and using the Python executable for each step.
 
 Generate a centered lamp on a transparent background and save it as `work/lamp.png` before reconstruction.
+
+Run the standard TripoSR entry point in its configured Python environment.
+
+```text
+python scripts/mesh.py "<TripoSR>/run.py" work/lamp.png work/mesh --python "<TripoSR Python>"
+```
