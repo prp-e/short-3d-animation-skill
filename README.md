@@ -17,3 +17,7 @@ From that directory, run the following command.
 ```text
 git clone https://github.com/prp-e/short-3d-animation-skill.git
 ```
+
+## Try it
+
+> Use $short-3d-animation-skill with my photo to make a 45-second story about an illustrator rediscovering her craft, with a female English narrator and captions.
