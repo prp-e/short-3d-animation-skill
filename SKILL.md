@@ -20,3 +20,5 @@ Keep user-specified facts, accessibility details, voice and wording intact, and 
 Copy [the sample timeline](examples/story.json) and write each cue as a start time, end time and exact spoken phrase in seconds.
 
 Generate the requested voice with the speech helper or another available TTS engine, listen for mispronunciations and adjust cue lengths before animating.
+
+When given a recording to preserve, align cues to its actual words and reuse the original track.
