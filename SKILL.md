@@ -30,3 +30,5 @@ When images are supplied, inspect each relevant image and use an image editing t
 When no image is supplied, generate an original character or object from the story and reuse that first image as the reference for later views.
 
 For a light Zack D Films aesthetic, use realistic proportions, expressive brows, clear silhouettes, tactile surfaces, contrasting rim light and tight camera moves that reveal how the action works.
+
+Generate isolated transparent PNGs with a margin around each character, prop and prominent piece of furniture, plus clean background plates without the foreground subjects.
