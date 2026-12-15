@@ -11,3 +11,9 @@ The Python helpers handle reconstruction, initial staging, speech, subtitles and
 ## Install
 
 Clone this repository into the skills directory under your Codex home and start a new session.
+
+From that directory, run the following command.
+
+```text
+git clone https://github.com/prp-e/short-3d-animation-skill.git
+```
