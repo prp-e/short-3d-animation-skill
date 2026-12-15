@@ -40,3 +40,5 @@ If an image tool is unavailable, prepare the exact prompts, continue independent
 Run the mesh helper once per isolated subject and check orientation, scale, silhouette, missing surfaces and vertex colors in Blender.
 
 Clean loose geometry, remodel fused joints and project the approved reference onto the fitted front surface where vertex colors lose facial or fabric detail.
+
+Keep the camera inside the reconstructed view range until you have modeled and textured the hidden surfaces.
