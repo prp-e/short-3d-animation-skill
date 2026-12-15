@@ -52,3 +52,7 @@ Key the approach, contact, weight transfer and release against the prop in world
 Map each cue onset to frame `1 + round(seconds * fps)` and cut between an establishing view, a detail of the action and a reaction as the story requires.
 
 Render small previews at each cut and contact point, inspect several neighboring frames for clipping or sliding and correct defects before the full render.
+
+## Delivery
+
+Pack textures into the Blender file and render numbered PNGs from frame one through the exact final frame.
