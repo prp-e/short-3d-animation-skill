@@ -50,3 +50,5 @@ For people, weight the spine, neck, head and relevant limbs to an armature, then
 Key the approach, contact, weight transfer and release against the prop in world space so the body and object meet on the intended frame.
 
 Map each cue onset to frame `1 + round(seconds * fps)` and cut between an establishing view, a detail of the action and a reaction as the story requires.
+
+Render small previews at each cut and contact point, inspect several neighboring frames for clipping or sliding and correct defects before the full render.
