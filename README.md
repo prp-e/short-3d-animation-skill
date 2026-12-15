@@ -7,3 +7,7 @@ Give Codex a reference image and it edits a copy into a lightly stylized 3D rend
 Without an image, Codex generates original references for the characters, props and room from your description.
 
 The Python helpers handle reconstruction, initial staging, speech, subtitles and export while Codex builds the rig and shot-specific animation for each story.
+
+## Install
+
+Clone this repository into the skills directory under your Codex home and start a new session.
