@@ -35,3 +35,5 @@ Use a Codex environment with image generation and reference editing enabled for 
 Keep [TripoSR](https://github.com/VAST-AI-Research/TripoSR), [Blender](https://www.blender.org/download/) and [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx) in their own compatible environments to avoid native library conflicts.
 
 Install Python 3.10 or later with Pillow for export, put FFmpeg with libx264 and ffprobe on PATH, and choose a local bold TrueType font.
+
+For local speech, install kokoro-onnx and NumPy in the voice environment and download matching model and voice files from the linked project.
