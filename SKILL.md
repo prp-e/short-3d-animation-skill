@@ -16,3 +16,5 @@ Resolve helper paths from this skill directory and put each production in a fres
 Open with a visible question or surprising detail, follow the cause through close shots and finish on a consequence the viewer can see.
 
 Keep user-specified facts, accessibility details, voice and wording intact, and identify invented biographical details as fiction.
+
+Copy [the sample timeline](examples/story.json) and write each cue as a start time, end time and exact spoken phrase in seconds.
