@@ -22,3 +22,7 @@ Copy [the sample timeline](examples/story.json) and write each cue as a start ti
 Generate the requested voice with the speech helper or another available TTS engine, listen for mispronunciations and adjust cue lengths before animating.
 
 When given a recording to preserve, align cues to its actual words and reuse the original track.
+
+## Reference preparation
+
+When images are supplied, inspect each relevant image and use an image editing tool with that image attached to produce a stylized copy while preserving identity, anatomy, clothing and recognizable details.
