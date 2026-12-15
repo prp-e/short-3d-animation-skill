@@ -6,3 +6,5 @@ description: Create short narrated 3D animations from a topic or supplied images
 # Short 3D Animation Skill
 
 Use the requested format or default to a 30-second vertical short at 1080 × 1920 and 30 fps.
+
+Check the available image tools and local executables against the [setup and command guide](README.md) before choosing a render path.
