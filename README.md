@@ -39,3 +39,7 @@ Install Python 3.10 or later with Pillow for export, put FFmpeg with libx264 and
 For local speech, install kokoro-onnx and NumPy in the voice environment and download matching model and voice files from the linked project.
 
 You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV with pauses aligned to the same cues.
+
+## Six-second lamp example
+
+The included [timeline](examples/story.json) specifies the resolution, frame rate, duration and spoken text for a small test.
