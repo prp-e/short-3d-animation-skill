@@ -43,3 +43,5 @@ You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV w
 ## Six-second lamp example
 
 The included [timeline](examples/story.json) specifies the resolution, frame rate, duration and spoken text for a small test.
+
+Run these examples from the repository root with a new work directory, replacing quoted placeholders with local paths and using the Python executable for each step.
