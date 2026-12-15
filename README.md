@@ -2,11 +2,9 @@
 
 Turn a photo or an idea into a narrated Blender short with a matching subtitle track.
 
-Give Codex a reference image and it edits a copy into a lightly stylized 3D render with the crisp silhouettes and close-up storytelling of Zack D Films.
+The default direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
 
-Without an image, Codex generates original references for the characters, props and room from your description.
-
-The Python helpers handle reconstruction, initial staging, speech, subtitles and export while Codex builds the rig and shot-specific animation for each story.
+Codex adapts the set, controls and animation to each story. The [Blender helpers](scripts/rigging.py) handle mechanical chains, hinge pivots, skin binding and camera moves. Organic characters still need fitted bones, vertex weights and performance animation.
 
 ## Install
 
@@ -40,7 +38,37 @@ For local speech, install kokoro-onnx and NumPy in the voice environment and dow
 
 You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV with pauses aligned to the same cues.
 
-## Six-second lamp example
+## Start with a moving scene
+
+The six-second [workshop](examples/workshop.py) builds a furnished set, a two-bone lamp arm, a swivel carrying a real light, a rolling ball and three cameras. It uses procedural geometry and runs without image generation or TripoSR. The [speech timeline](examples/shadow.json) drives the cuts. Build in a fresh Blender process because the script resets the open scene.
+
+Run from the repository root. Replace the example work paths with a new production folder outside the skill. The workshop creates its destination folder. Use a separate frames folder per production.
+
+```text
+blender -b --python-exit-code 1 -P examples/workshop.py -- ../workshop/scene.blend
+blender -b --python-exit-code 1 -P scripts/review.py -- ../workshop/scene.blend ../workshop/check 42 161
+```
+
+With standalone bpy, use these equivalent commands.
+
+```text
+python examples/workshop.py ../workshop/scene.blend
+python scripts/review.py ../workshop/scene.blend ../workshop/check 42 161
+```
+
+Review renders the first and last frames, camera cuts and supplied event frames with up to two neighbors on either side. Choose a new check directory each time. Inspect the ball stopping at frame 42, the cuts at 55 and 109 and the follow-through near frame 161. Check that the shadow travels while the ball stays planted.
+
+To make the narrated preview, use the voice environment, Blender and the export environment in order. The sample uses 720 × 1280 for speed. For a new story use the requested resolution or 1080 × 1920. Generate and time the speech before committing to the camera moves.
+
+```text
+python scripts/voice.py examples/shadow.json "<model.onnx>" "<voices.bin>" ../workshop/voice.wav --voice am_michael --speed 1.08
+blender -b ../workshop/scene.blend -a
+python scripts/finish.py examples/shadow.json ../workshop/frames ../workshop/voice.wav "<bold-font.ttf>" ../workshop/film.mp4
+```
+
+Adapt the example for a new production by changing the geometry, subjects, joints, poses and shot timing together. Its contact frames assume the supplied six-second timeline. In a project script import the helpers from the installed skill's scripts directory.
+
+## Optional reconstruction and single-mesh inspection
 
 The included [timeline](examples/story.json) specifies the resolution, frame rate, duration and spoken text for a small test.
 
@@ -89,8 +117,10 @@ To export the captions without rendering, run `python scripts/story.py examples/
 
 Run `python -m unittest discover -s tests` to check cue boundaries, subtitle timing and simulated runner calls in paths containing spaces without downloading any models.
 
+With standalone bpy installed the same command also checks skin deformation, lamp attachment, rolling contact and camera cuts in a fresh process. The Blender tests reset the scene. The workshop was tested with bpy 5.3.1 on macOS.
+
 ## Limitations
 
 A single image leaves hidden surfaces uncertain, so inspect side views and rebuild missing geometry before animating wide turns.
 
-The repository contains scripts and a sample timeline only, with no personal reference photos, trained weights or finished client projects.
+The repository includes scripts and sample timelines. Personal reference photos, trained weights and finished client projects stay outside it.
