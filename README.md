@@ -61,3 +61,5 @@ Generate the narration in the Kokoro environment with `af_heart` for female Engl
 ```text
 python scripts/voice.py examples/story.json "<model.onnx>" "<voices.bin>" work/voice.wav --voice af_heart
 ```
+
+If a phrase runs long, change the cue boundaries or speech rate and regenerate the track before rendering.
