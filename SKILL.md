@@ -14,3 +14,5 @@ Resolve helper paths from this skill directory and put each production in a fres
 ## Story and timing
 
 Open with a visible question or surprising detail, follow the cause through close shots and finish on a consequence the viewer can see.
+
+Keep user-specified facts, accessibility details, voice and wording intact, and identify invented biographical details as fiction.
