@@ -80,3 +80,5 @@ Render the PNG sequence and encode the finished short with a new output filename
 blender -b work/scene.blend -a
 python scripts/finish.py examples/story.json work/frames work/voice.wav "<bold-font.ttf>" work/film.mp4
 ```
+
+The exporter burns the spoken cues into the video, checks the streams and frame count, decodes the MP4 and writes a matching SRT beside it.
