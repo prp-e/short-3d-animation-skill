@@ -82,3 +82,5 @@ python scripts/finish.py examples/story.json work/frames work/voice.wav "<bold-f
 ```
 
 The exporter burns the spoken cues into the video, checks the streams and frame count, decodes the MP4 and writes a matching SRT beside it.
+
+To export the captions without rendering, run `python scripts/story.py examples/story.json work/captions.srt`.
