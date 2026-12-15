@@ -92,3 +92,5 @@ Run `python -m unittest discover -s tests` to check cue boundaries, subtitle tim
 ## Limitations
 
 A single image leaves hidden surfaces uncertain, so inspect side views and rebuild missing geometry before animating wide turns.
+
+The repository contains scripts and a sample timeline only, with no personal reference photos, trained weights or finished client projects.
