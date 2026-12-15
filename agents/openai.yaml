@@ -1,0 +1,4 @@
+interface:
+  display_name: "Short 3D Animation Skill"
+  short_description: "Animate original narrated Blender shorts with subtitles"
+  default_prompt: "Use $short-3d-animation-skill to make a 30-second vertical 3D explainer with narration and matching captions."
