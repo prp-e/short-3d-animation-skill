@@ -10,3 +10,7 @@ Use the requested format or default to a 30-second vertical short at 1080 × 192
 Check the available image tools and local executables against the [setup and command guide](README.md) before choosing a render path.
 
 Resolve helper paths from this skill directory and put each production in a fresh workspace outside the installation.
+
+## Story and timing
+
+Open with a visible question or surprising detail, follow the cause through close shots and finish on a consequence the viewer can see.
