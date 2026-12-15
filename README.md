@@ -63,3 +63,9 @@ python scripts/voice.py examples/story.json "<model.onnx>" "<voices.bin>" work/v
 ```
 
 If a phrase runs long, change the cue boundaries or speech rate and regenerate the track before rendering.
+
+Start a fresh Blender background process to build a lit scene with a camera move and timeline markers.
+
+```text
+blender -b --python-exit-code 1 -P scripts/stage.py -- examples/story.json work/mesh/0/mesh.glb work/scene.blend
+```
