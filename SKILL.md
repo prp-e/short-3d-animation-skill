@@ -28,3 +28,5 @@ When given a recording to preserve, align cues to its actual words and reuse the
 When images are supplied, inspect each relevant image and use an image editing tool with that image attached to produce a stylized copy while preserving identity, anatomy, clothing and recognizable details.
 
 When no image is supplied, generate an original character or object from the story and reuse that first image as the reference for later views.
+
+For a light Zack D Films aesthetic, use realistic proportions, expressive brows, clear silhouettes, tactile surfaces, contrasting rim light and tight camera moves that reveal how the action works.
