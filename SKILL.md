@@ -34,3 +34,7 @@ For a light Zack D Films aesthetic, use realistic proportions, expressive brows,
 Generate isolated transparent PNGs with a margin around each character, prop and prominent piece of furniture, plus clean background plates without the foreground subjects.
 
 If an image tool is unavailable, prepare the exact prompts, continue independent work and identify the missing capability before claiming any image was produced.
+
+## Reconstruction and animation
+
+Run the mesh helper once per isolated subject and check orientation, scale, silhouette, missing surfaces and vertex colors in Blender.
