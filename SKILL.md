@@ -42,3 +42,5 @@ Run the mesh helper once per isolated subject and check orientation, scale, silh
 Clean loose geometry, remodel fused joints and project the approved reference onto the fitted front surface where vertex colors lose facial or fabric detail.
 
 Keep the camera inside the reconstructed view range until you have modeled and textured the hidden surfaces.
+
+Use the stage helper in a new process for initial framing, then import the remaining meshes and build the actual action in a project-specific Blender script.
