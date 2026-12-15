@@ -18,3 +18,5 @@ Open with a visible question or surprising detail, follow the cause through clos
 Keep user-specified facts, accessibility details, voice and wording intact, and identify invented biographical details as fiction.
 
 Copy [the sample timeline](examples/story.json) and write each cue as a start time, end time and exact spoken phrase in seconds.
+
+Generate the requested voice with the speech helper or another available TTS engine, listen for mispronunciations and adjust cue lengths before animating.
