@@ -46,3 +46,5 @@ Keep the camera inside the reconstructed view range until you have modeled and t
 Use the stage helper in a new process for initial framing, then import the remaining meshes and build the actual action in a project-specific Blender script.
 
 For people, weight the spine, neck, head and relevant limbs to an armature, then add eyelid shapes, breathing, eye focus and delayed hair motion appropriate to the shot.
+
+Key the approach, contact, weight transfer and release against the prop in world space so the body and object meet on the intended frame.
