@@ -29,3 +29,5 @@ git clone https://github.com/prp-e/short-3d-animation-skill.git
 The helpers use portable Python paths and argument lists so they can run wherever compatible builds of the dependencies are available.
 
 The production smoke test ran on macOS with a local PLY runner and Blender's Python module, while Windows and Linux remain unverified.
+
+Use a Codex environment with image generation and reference editing enabled for the visual preparation step.
