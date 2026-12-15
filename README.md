@@ -37,3 +37,5 @@ Keep [TripoSR](https://github.com/VAST-AI-Research/TripoSR), [Blender](https://w
 Install Python 3.10 or later with Pillow for export, put FFmpeg with libx264 and ffprobe on PATH, and choose a local bold TrueType font.
 
 For local speech, install kokoro-onnx and NumPy in the voice environment and download matching model and voice files from the linked project.
+
+You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV with pauses aligned to the same cues.
