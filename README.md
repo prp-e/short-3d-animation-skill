@@ -55,3 +55,9 @@ python scripts/mesh.py "<TripoSR>/run.py" work/lamp.png work/mesh --python "<Tri
 ```
 
 For a compatible custom runner that accepts `--out` and `--resolution` and writes a stem-matched PLY, pass its script path with `--ply` and use the printed output path for staging.
+
+Generate the narration in the Kokoro environment with `af_heart` for female English or `am_michael` for male English.
+
+```text
+python scripts/voice.py examples/story.json "<model.onnx>" "<voices.bin>" work/voice.wav --voice af_heart
+```
