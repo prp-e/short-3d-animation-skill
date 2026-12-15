@@ -31,3 +31,5 @@ The helpers use portable Python paths and argument lists so they can run whereve
 The production smoke test ran on macOS with a local PLY runner and Blender's Python module, while Windows and Linux remain unverified.
 
 Use a Codex environment with image generation and reference editing enabled for the visual preparation step.
+
+Keep [TripoSR](https://github.com/VAST-AI-Research/TripoSR), [Blender](https://www.blender.org/download/) and [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx) in their own compatible environments to avoid native library conflicts.
