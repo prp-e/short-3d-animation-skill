@@ -56,3 +56,5 @@ Render small previews at each cut and contact point, inspect several neighboring
 ## Delivery
 
 Pack textures into the Blender file and render numbered PNGs from frame one through the exact final frame.
+
+Keep any music below the voice and use the finish helper with a full-length PCM WAV and a font that covers the spoken language.
