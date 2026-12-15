@@ -71,3 +71,5 @@ blender -b --python-exit-code 1 -P scripts/stage.py -- examples/story.json work/
 ```
 
 In an environment with the standalone bpy module, run `python scripts/stage.py` followed by the same three paths after the separator.
+
+The starter creates a camera study of one mesh, so add your set, character rig and story action to the saved scene before the production render.
