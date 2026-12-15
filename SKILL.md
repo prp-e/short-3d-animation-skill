@@ -60,3 +60,5 @@ Pack textures into the Blender file and render numbered PNGs from frame one thro
 Keep any music below the voice and use the finish helper with a full-length PCM WAV and a font that covers the spoken language.
 
 Check the encoded film for intelligible speech, verbatim subtitles, visible contact, readable framing and a complete ending before delivering the MP4, SRT and editable scene.
+
+Describe any missing tools, unfinished stages or view-dependent assets accurately and keep private media out of shared repositories.
