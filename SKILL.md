@@ -32,3 +32,5 @@ When no image is supplied, generate an original character or object from the sto
 For a light Zack D Films aesthetic, use realistic proportions, expressive brows, clear silhouettes, tactile surfaces, contrasting rim light and tight camera moves that reveal how the action works.
 
 Generate isolated transparent PNGs with a margin around each character, prop and prominent piece of furniture, plus clean background plates without the foreground subjects.
+
+If an image tool is unavailable, prepare the exact prompts, continue independent work and identify the missing capability before claiming any image was produced.
