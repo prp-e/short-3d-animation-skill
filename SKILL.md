@@ -1,13 +1,13 @@
 ---
 name: short-3d-animation-skill
-description: Create narrated 3D shorts and Zack D Films-style explainers from topics or images. Build Blender environments, rig characters and props, animate physical interactions and camera moves, and deliver synchronized speech and captions.
+description: Create narrated 3D shorts and Zack D Films-style explainers from topics or images. Generate isolated images, reconstruct characters and props with TripoSR, rig and animate those meshes in a furnished Blender environment, and deliver synchronized narration and captions.
 ---
 
 # Short 3D animation
 
 Use an original, fast-paced Zack D Films-inspired visual treatment by default. Follow the user's requested look, duration, format, voice, wording and accessibility needs first. Otherwise use 30 seconds, vertical 1080 × 1920, 30 fps.
 
-Check [tools and commands](README.md) before choosing a render path. Resolve scripts from this skill directory. Work in a fresh production folder outside the installation. Use a new Blender process for scripts that reset the scene.
+The default production order is reference images → TripoSR meshes → fitted rigs → performance in a fully staged 3D environment. Preserve the same assets when revising a film. Check [tools and commands](README.md) before production. Resolve scripts from this skill directory. Work in a fresh production folder outside the installation. Use a new Blender process for scripts that reset the scene.
 
 ## Direct the action
 
@@ -17,22 +17,26 @@ Write [timed speech](examples/story.json) in seconds. Generate and listen to the
 
 For each beat record the frame range, subject, action, camera path, contact or reveal frame and resulting state. Give every visible object a role and motion plan, including what drives it and when it settles. A desk can stay planted while its drawer slides, its papers shift and its shadows change. Keep intentionally fixed objects grounded.
 
-## Build the world
+## Generate the images and reconstruct the subjects
 
-Read [production notes](references/direction.md) for staging, rigging and review. Use [the working Blender example](examples/workshop.py) as a pattern for a project-specific scene. Design a location that belongs to the story. Block out the floor, boundaries, work surfaces and props at coherent scale. Compose foreground, action and background with real depth, parallax, contact shadows and motivated lighting.
+Read [reconstruction and fitting](references/reconstruction.md). Generate consistent isolated transparent PNGs for every principal character, animal, featured prop and prominent piece of furniture. When given images, inspect them and attach each relevant source to the image editor for any needed stylized isolation. Retain identity, anatomy, clothing and accessibility details. Reuse suitable existing references.
+
+Run [TripoSR](scripts/mesh.py) for each asset or reuse its verified previous output. Import the resulting meshes into the production scene with [the reconstruction helper](scripts/reconstruction.py). Preserve the references, fit the meshes, repair fused joints and restore texture detail before rigging. Keep each hero mesh visible through the relevant shots.
+
+Use procedural geometry for room structure, supporting details, internal mechanisms and local repairs. Do not silently replace a generated subject with primitives, flat image animation or a procedural lookalike. If generation or TripoSR fails, diagnose it, continue unaffected work and disclose any remaining blocker before changing the workflow.
+
+## Rig and stage the performance
+
+Read [production notes](references/direction.md) for staging, rigging and review. For character-led stories use the inventor and foot-control sequence there as a pattern for action, reaction and consequence. See [the reconstructed pedal example](examples/pedal.py) for a prop rig and lighting change. Design a location that belongs to the story. Block out the floor, boundaries, work surfaces and props at coherent scale. Compose foreground, action and background with real depth, parallax, contact shadows and motivated lighting.
 
 Use recognizable proportions, expressive faces, tactile materials, strong silhouettes and a warm/cool light contrast. Keep the action readable with captions hidden. Reserve graphic overlays for information the scene cannot communicate directly. Avoid a sequence of isolated rotating models, full-screen headings or animated image cards.
 
-Inspect supplied images. For stylized variations attach the relevant source to the image editor and preserve identifying details, clothing and anatomy. For new subjects generate an original reference and reuse it for consistent views. Prepare isolated transparent images with margins for reconstructed assets. Model moving parts separately in Blender where exact joints or hidden surfaces matter. Background plates can extend distant scenery.
-
-Run the mesh helper for each subject being reconstructed. Inspect scale, orientation, topology, color and silhouette. The stage helper is a single-mesh inspection tool. Clean geometry, separate fused parts, repair occluded surfaces and limit projection textures to supported views. If image tools are unavailable, record the prompts and continue with modeled geometry where feasible.
-
-## Rig, animate and verify
-
 Use [rigging helpers](scripts/rigging.py) or equivalent Blender controls. Weight deforming characters to anatomical skeletons. Rig rigid components around working joints and constrain moving attachments. Animate pose, eye focus, breathing, follow-through and reactions as appropriate. Show approach, contact, force transfer, release and settling in world space. Animate the mechanisms, supporting props and relevant environmental responses, even in close-ups.
+
+## Review and deliver
 
 Map cue onsets to frame `1 + round(seconds * fps)`. Use camera markers, deliberate lens changes, tracking and focus shifts to reveal the action. Render [review frames](scripts/review.py) around each cut and contact. Check for drifting feet, hovering props, intersections, missed eyelines, abrupt scale changes and hidden causes. Preview the motion at speed with narration. Fix failures before full rendering.
 
-Render the animated Blender scene through the final frame as numbered PNGs. Pack dependencies and verify that the saved project reopens. Use the finish helper with a full-length PCM WAV and a suitable bold font. Keep sound effects and music under speech. Verify the encoded runtime, final frame, intelligibility, verbatim subtitles and safe framing.
+Render the animated Blender scene through the final frame as numbered PNGs. Pack dependencies, reopen the saved project and check the packed sources. Verify from the rendered shots that the reconstructed subjects actually perform the planned actions. Use the finish helper with a full-length PCM WAV and a suitable bold font. Keep sound effects and music under speech. Verify the encoded runtime, final frame, intelligibility, verbatim subtitles and safe framing.
 
 Deliver MP4, SRT and editable scene unless requested otherwise. Disclose missing tools, limited viewing angles, unfinished work and any differences between the project and final composite. Keep private media out of shared repositories.
