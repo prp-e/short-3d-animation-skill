@@ -10,7 +10,25 @@ Use public references when helpful for mechanics, material detail, lighting or s
 
 ## Character-led stories
 
-Build the story around a decision the audience can see. Open on the finished object, reveal the obstacle in its everyday setting, follow the character's attempt and show how the solution changes the world around them. Return to the object or framing from the first shot for the payoff.
+Use the following fictional short as a performance reference. Carry its methods into the current story while respecting the requested cast, style and running time. If the installation includes `references/local-performance.md`, use its private shot guide to inspect the relevant clips and rigs locally. Keep all media, paths, project identifiers and personal details out of shared work. The guidance below also works without the files.
+
+### Keep the same person across scenes
+
+Choose an approved neutral view and the best fitted TripoSR mesh as the identity reference. Reuse that mesh, texture, rig and expression controls when possible. For a change of wardrobe, age or anatomy, supply the approved view to the image editor, limit changes to the story beat, then reconstruct and fit the variant. Record intentional changes by scene. Keep a separate reference for each recurring character.
+
+Compare matching crops from the opening, midpoint and payoff at the same head size. Check eye spacing, jaw, hairline, skin tone under neutral light, proportions and distinguishing features. Check the character again under the shot lighting. Test projected textures at both ends of a camera move. If a turn reveals stretched features, repair the projection or fit an additional approved view before rendering.
+
+### Direct the performance
+
+For a seated close-up, weight overlapping regions along the pelvis, spine, chest, neck and head. Test a deep nod and a sideways lean with the pelvis planted. Localize blink, mouth and smile shapes to the face so the back of the head stays still. Time the mouth to the recorded syllables and leave room for a silent response. For an embrace, hold the contact points while the torso moves and the grip tightens. Use separate rigs if the characters must pull apart.
+
+Cut from a face to the object it follows, show contact, then return to the reaction. In a touchscreen insert, flex the toe into the screen, trigger feedback at contact and show the result as the foot withdraws. Check the frame before contact, the contact frame and the release from a side view as well as the shot camera. Match scale, screen direction and prop state when returning to the wide shot.
+
+### Light the change
+
+Compare a warm domestic scene, a cool clinical scene and a return to warmth. Motivate the change with windows and practical lights. Preserve readable skin tones, eye highlights and separation from the background. When a lamp switches on, key its emission, spill on nearby surfaces, shadows and the character’s response from one contact event. Keep the new light state across cuts. Compare the rendered frames before and after the cue with the final grade at phone size.
+
+### Example of a physical payoff
 
 For a fictional lighting-company story, start on the glowing lamp. Show the inventor in her room, follow her gaze down the cord to the hard-to-reach switch, then match the switch to a piano pedal. Cut close as her shoe presses the tread. Let the click, warm light on the walls and her expression land in sequence. Reuse that same lamp in a phone recording and in the final shot beside outgoing parcels. Keep invented sales figures and biography clearly fictional.
 
