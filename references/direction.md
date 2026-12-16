@@ -2,11 +2,22 @@
 
 ## Translate a fact into action
 
-Start from an observable puzzle. In the [workshop example](../examples/workshop.py) a ball rolls to a stop. Its shadow keeps moving. The camera moves from the room to the articulated light and back to the stationary ball. The resting ball gives the eye a reference for the shadow's travel.
+Start from an observable puzzle. In the procedural [camera exercise](../examples/workshop.py) a ball rolls to a stop. Its shadow keeps moving. The camera moves from the room to the articulated light and back to the stationary ball. The resting ball gives the eye a reference for the shadow's travel.
 
 For a cat-in-a-box thought experiment, build a period study with a bench, books, a latched box and a detector. Let the cat track the lid, shift weight onto its paws and flick an ear as the latch clicks. Follow the signal from the detector into the imagined alternatives. Return to the same bench and frame the observer's reaction. Present the alternatives as a visualization of the model. Do not imply that consciousness causes a quantum outcome or that a real cat was used.
 
 Use public references when helpful for mechanics, material detail, lighting or shot rhythm. Keep designs, blocking and narration original. Check asset licenses before reuse and retain source links and required credits. Avoid copying a creator's footage, branding or voice.
+
+## Character-led stories
+
+Build the story around a decision the audience can see. Open on the finished object, reveal the obstacle in its everyday setting, follow the character's attempt and show how the solution changes the world around them. Return to the object or framing from the first shot for the payoff.
+
+For a fictional lighting-company story, start on the glowing lamp. Show the inventor in her room, follow her gaze down the cord to the hard-to-reach switch, then match the switch to a piano pedal. Cut close as her shoe presses the tread. Let the click, warm light on the walls and her expression land in sequence. Reuse that same lamp in a phone recording and in the final shot beside outgoing parcels. Keep invented sales figures and biography clearly fictional.
+
+- Fit the skeleton to the character's actual anatomy. Preserve limb differences consistently across reference edits, silhouettes, wide shots and inserts. Show the person's choices, craft and agency. Avoid adding limbs, prostheses, pain or a backstory the user did not specify.
+- For a seated performance, anchor the pelvis to the cushion, distribute the lean through spine, chest and neck, lead turns with eye focus and let hair settle afterward. Use localized smile and blink controls. Let the reaction hold long enough to read.
+- For the pedal insert, reconstruct the shoe and pedal separately. Pivot at the ankle, place the sole on the tread and drive both together through compression. Keep the pedal base planted. Release the shoe as the tread returns. Match the room's floor, light direction and footwear when using a separate close-up rig.
+- The [pedal example](../examples/pedal.py) demonstrates the prop deformation and lighting cue. Add the character and contact performance for a complete story. Use the same lighting change throughout the set, including shadows and reflected light.
 
 ## Make the set hold up during a move
 
