@@ -1,5 +1,7 @@
 """Run an installed TripoSR in its own environment."""
 import argparse
+import json
+from provenance import record
 from pathlib import Path
 import subprocess
 import sys
@@ -28,6 +30,7 @@ def main():
     subprocess.run([args.python, str(runner), str(image), *options], check=True)
     if not mesh.is_file() or not mesh.stat().st_size:
         raise SystemExit(f"Runner did not produce {mesh}")
+    Path(str(mesh) + ".json").write_text(json.dumps(record(image, mesh)), encoding="utf-8")
     print(mesh)
 
 
