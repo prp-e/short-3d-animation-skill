@@ -13,3 +13,6 @@ __pycache__/
 *.jpg
 /work/
 /outputs/
+
+# Private shot notes and media locations
+/references/local-performance.md
