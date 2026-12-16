@@ -8,6 +8,7 @@ import bpy
 from mathutils import Matrix
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "scripts"))
 from reconstruction import check_sources, import_subject
 from rigging import key, shot
