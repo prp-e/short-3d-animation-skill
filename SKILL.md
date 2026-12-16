@@ -9,6 +9,8 @@ Use an original, fast-paced Zack D Films-inspired visual treatment by default. F
 
 The default production order is reference images → TripoSR meshes → fitted rigs → performance in a fully staged 3D environment. Preserve the same assets when revising a film. Check [tools and commands](README.md) before production. Resolve scripts from this skill directory. Work in a fresh production folder outside the installation. Use a new Blender process for scripts that reset the scene.
 
+For character-led shorts, start with the [character performance reference](references/direction.md#character-led-stories). Use it to plan identity continuity, rigging, contact animation and lighting before generating variants. Compare the first, middle and final shots against that plan before delivery.
+
 ## Direct the action
 
 Open mid-action on a surprising physical detail. Establish where it happens, push in to reveal the cause, then show its consequence and a reaction. Anchor each cut on a spoken verb or visual reveal. Use a cutaway or scale change when the mechanism is hidden. Keep a familiar landmark or match the direction of motion across the cut.
@@ -27,7 +29,7 @@ Use procedural geometry for room structure, supporting details, internal mechani
 
 ## Rig and stage the performance
 
-Read [production notes](references/direction.md) for staging, rigging and review. For character-led stories use the inventor and foot-control sequence there as a pattern for action, reaction and consequence. See [the reconstructed pedal example](examples/pedal.py) for a prop rig and lighting change. Design a location that belongs to the story. Block out the floor, boundaries, work surfaces and props at coherent scale. Compose foreground, action and background with real depth, parallax, contact shadows and motivated lighting.
+Read [production notes](references/direction.md) for staging, rigging and review. See [the reconstructed pedal example](examples/pedal.py) for a prop rig and lighting change. Design a location that belongs to the story. Block out the floor, boundaries, work surfaces and props at coherent scale. Compose foreground, action and background with real depth, parallax, contact shadows and motivated lighting.
 
 Use recognizable proportions, expressive faces, tactile materials, strong silhouettes and a warm/cool light contrast. Keep the action readable with captions hidden. Reserve graphic overlays for information the scene cannot communicate directly. Avoid a sequence of isolated rotating models, full-screen headings or animated image cards.
 
