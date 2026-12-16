@@ -2,7 +2,7 @@
 
 Turn a photo or an idea into a narrated Blender short with a matching subtitle track.
 
-The default direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
+The default workflow turns generated images into TripoSR meshes and animates them in a furnished Blender set. The direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
 
 Codex adapts the set, controls and animation to each story. The [Blender helpers](scripts/rigging.py) handle mechanical chains, hinge pivots, skin binding and camera moves. Organic characters still need fitted bones, vertex weights and performance animation.
 
@@ -38,7 +38,47 @@ For local speech, install kokoro-onnx and NumPy in the voice environment and dow
 
 You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV with pauses aligned to the same cues.
 
-## Start with a moving scene
+## Default production workflow
+
+Generate isolated transparent PNGs first. Run TripoSR on each character, animal, featured object and prominent furnishing. Fit and rig those same meshes in Blender. Stage them in a furnished environment, animate physical contact, light the response and cut to the reaction. See [reconstruction and fitting](references/reconstruction.md) and [character direction](references/direction.md).
+
+### Reconstruct the subjects
+
+Run the commands from the repository root with a fresh project folder outside it. Use the Python environment for each tool. For a small working example, generate a standing table lamp and a separate piano sustain pedal with a raised brass tread. Show the complete side profile of the pedal with the free end on the left. Leave transparent margins. Save them as `../film/lamp.png` and `../film/pedal.png`.
+
+```text
+python scripts/mesh.py "<TripoSR>/run.py" ../film/lamp.png ../film/lamp --python "<TripoSR Python>"
+python scripts/mesh.py "<TripoSR>/run.py" ../film/pedal.png ../film/pedal --python "<TripoSR Python>"
+```
+
+For a compatible custom runner that accepts `--out` and `--resolution` and writes a stem-matched PLY, pass its script path and add `--ply`. Use the printed mesh path. Each run writes an adjacent JSON file with hashes of its input and result. Keep the two files together. Reuse an existing verified pair when revising a scene.
+
+### Rig and stage
+
+[The pedal example](examples/pedal.py) takes two real reconstructions. It fits each single-mesh asset to the room, deforms the raised tread, changes the lamp spill and cuts between the room and the control. This is a silent six-second prop exercise at 720 × 1280. Start in a fresh Blender process because the script resets the open scene.
+
+```text
+blender -b --python-exit-code 1 -P examples/pedal.py -- ../film/lamp.png ../film/lamp/0/mesh.glb ../film/pedal.png ../film/pedal/0/mesh.glb ../film/scene.blend
+blender -b --python-exit-code 1 -P scripts/review.py -- ../film/scene.blend ../film/check 77 104
+```
+
+With standalone bpy, run the Python scripts directly using the same arguments after `--`. The sample assumes Z up, a lamp facing the camera and a pedal running along Y before a −90° turn. Adjust `--lamp-yaw` and `--pedal-yaw` in degrees to suit the input. Check the hinge, cord attachment, feet and table contact before rendering. For multi-part objects, import the entire hierarchy with [import_subject](scripts/reconstruction.py) and fit each control in your scene script.
+
+For a full film, add the reconstructed character, rig the body and synchronize the action to the recorded narration. Use the user's resolution and duration or the skill defaults. The separate [stage helper](scripts/stage.py) is only for inspecting one mesh in a fresh session.
+
+### Narrate and export
+
+Prepare a project-specific timeline using [the example format](examples/story.json). Match the frame rate, duration and resolution to the production scene. Synthesize the speech before finalizing animation. Select `am_michael` for male English or `af_heart` for female English. If a cue runs long, revise timing and regenerate before rendering.
+
+```text
+python scripts/voice.py ../film/story.json "<model.onnx>" "<voices.bin>" ../film/voice.wav --voice am_michael
+blender -b ../film/scene.blend -a
+python scripts/finish.py ../film/story.json ../film/frames ../film/voice.wav "<bold-font.ttf>" ../film/film.mp4
+```
+
+The exporter burns the spoken cues into the video, checks streams and frame count, decodes the MP4 and writes a matching SRT beside it. To export just captions, run `python scripts/story.py ../film/story.json ../film/captions.srt`.
+
+## Optional procedural camera and mechanics test
 
 The six-second [workshop](examples/workshop.py) builds a furnished set, a two-bone lamp arm, a swivel carrying a real light, a rolling ball and three cameras. It uses procedural geometry and runs without image generation or TripoSR. The [speech timeline](examples/shadow.json) drives the cuts. Build in a fresh Blender process because the script resets the open scene.
 
@@ -68,59 +108,14 @@ python scripts/finish.py examples/shadow.json ../workshop/frames ../workshop/voi
 
 Adapt the example for a new production by changing the geometry, subjects, joints, poses and shot timing together. Its contact frames assume the supplied six-second timeline. In a project script import the helpers from the installed skill's scripts directory.
 
-## Optional reconstruction and single-mesh inspection
-
-The included [timeline](examples/story.json) specifies the resolution, frame rate, duration and spoken text for a small test.
-
-Run these examples from the repository root with a new work directory, replacing quoted placeholders with local paths and using the Python executable for each step.
-
-Generate a centered lamp on a transparent background and save it as `work/lamp.png` before reconstruction.
-
-Run the standard TripoSR entry point in its configured Python environment.
-
-```text
-python scripts/mesh.py "<TripoSR>/run.py" work/lamp.png work/mesh --python "<TripoSR Python>"
-```
-
-For a compatible custom runner that accepts `--out` and `--resolution` and writes a stem-matched PLY, pass its script path with `--ply` and use the printed output path for staging.
-
-Generate the narration in the Kokoro environment with `af_heart` for female English or `am_michael` for male English.
-
-```text
-python scripts/voice.py examples/story.json "<model.onnx>" "<voices.bin>" work/voice.wav --voice af_heart
-```
-
-If a phrase runs long, change the cue boundaries or speech rate and regenerate the track before rendering.
-
-Start a fresh Blender background process to build a lit scene with a camera move and timeline markers.
-
-```text
-blender -b --python-exit-code 1 -P scripts/stage.py -- examples/story.json work/mesh/0/mesh.glb work/scene.blend
-```
-
-In an environment with the standalone bpy module, run `python scripts/stage.py` followed by the same three paths after the separator.
-
-The starter creates a camera study of one mesh, so add your set, character rig and story action to the saved scene before the production render.
-
-Render the PNG sequence and encode the finished short with a new output filename.
-
-```text
-blender -b work/scene.blend -a
-python scripts/finish.py examples/story.json work/frames work/voice.wav "<bold-font.ttf>" work/film.mp4
-```
-
-The exporter burns the spoken cues into the video, checks the streams and frame count, decodes the MP4 and writes a matching SRT beside it.
-
-To export the captions without rendering, run `python scripts/story.py examples/story.json work/captions.srt`.
-
 ## Tests
 
 Run `python -m unittest discover -s tests` to check cue boundaries, subtitle timing and simulated runner calls in paths containing spaces without downloading any models.
 
-With standalone bpy installed the same command also checks skin deformation, lamp attachment, rolling contact and camera cuts in a fresh process. The Blender tests reset the scene. The workshop was tested with bpy 5.3.1 on macOS.
+With standalone bpy installed the same command also checks GLB and PLY import, packed references, skin deformation, lamp attachment, rolling contact and camera cuts in a fresh process. The Blender tests reset the scene. The workshop was tested with bpy 5.3.1 on macOS.
 
 ## Limitations
 
 A single image leaves hidden surfaces uncertain, so inspect side views and rebuild missing geometry before animating wide turns.
 
-The repository includes scripts and sample timelines. Personal reference photos, trained weights and finished client projects stay outside it.
+The repository includes scripts and sample timelines. Generate your own PNGs or supply existing references for the reconstruction example. Personal reference photos, trained weights and finished client projects stay outside it.
