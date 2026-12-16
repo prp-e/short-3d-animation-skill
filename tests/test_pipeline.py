@@ -9,6 +9,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import story
+from provenance import verify
 
 
 class Pipeline(unittest.TestCase):
@@ -58,7 +59,17 @@ output.write_bytes(b'mock')
             if kind == "ply":
                 command.append("--ply")
             result = subprocess.check_output(command, text=True)
-            self.assertEqual(Path(result.strip()).suffix, "." + kind)
+            mesh = Path(result.strip())
+            self.assertEqual(mesh.suffix, "." + kind)
+            verify(image, mesh)
+            mesh.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                verify(image, mesh)
+            mesh.write_bytes(b"mock")
+            image.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                verify(image, mesh)
+            image.write_bytes(b"")
 
 
 if __name__ == "__main__":
