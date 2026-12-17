@@ -55,6 +55,8 @@ For a compatible custom runner that accepts `--out` and `--resolution` and write
 
 ### Rig and stage
 
+Character shots use [active ragdoll animation](references/direction.md#active-ragdoll-performance) by default. A [Python helper](scripts/joint_dynamics.py) adds bounded follow-through to posed joints. Bake the result into Blender for playback without an add-on.
+
 [The pedal example](examples/pedal.py) takes two real reconstructions. It fits each single-mesh asset to the room, deforms the raised tread, changes the lamp spill and cuts between the room and the control. This direct deformation example demonstrates timing only. Production uses a fresh Blender rebuild. It is a silent six-second prop exercise at 720 × 1280. Start in a fresh Blender process because the script resets the open scene.
 
 ```text

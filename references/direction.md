@@ -67,6 +67,32 @@ Import [rigging.py](../scripts/rigging.py) in a project-specific Blender script.
 - Plant feet with IK during support. Shift the pelvis before a reach. Match hand and prop transforms on the grip frame, animate constraint influence while preserving the world transform, then release with matching velocity. Delay flexible parts and let heavy items settle. For wheels and balls, check distance traveled against radius times angle in radians.
 - Drive secondary changes from the same event. A switch moves under the finger, a bulb brightens, the cast shadow changes and the eyes react. Tie sound to contact. Keep stillness where it provides a reference.
 
+## Active ragdoll performance
+
+Use an active ragdoll pass by default for character motion. Block purposeful poses first, then let individual joints lag, overshoot and settle according to their mass and support. Match the degree of exaggeration to the story. Keep a quiet reaction subtle. For a broad action, make the preparation and change of direction clear in silhouette.
+
+1. Fit the skeleton to the rebuilt anatomy. Establish the seat or planted feet, pelvis and spine. Separate the chest, clavicles, neck, head and visible limb joints. Give each performer independent controls, including during an embrace. Check the skin at extreme bends. Reserve shape keys for local expressions and corrective deformation.
+2. Block the shift of weight, leading gesture, contact, recoil and recovery. Let the gaze anticipate a turn and the shoulders counterbalance it. Pause where a decision lands. Avoid rotating every bone by a fraction of one curve. Give hair, clothing and hanging props their own delayed response.
+3. Bake each driven axis at the delivery frame rate. Use continuous radians around a consistent axis. For a child, supply local pose targets and the parent's evaluated absolute angle on that axis. Reset at discontinuities and preserve velocity through continuous action. Start with 2.5–4 Hz and damping ratios of 0.55–0.8 for a responsive head. Try a lower frequency for loose attachments. Tune against playback.
+
+With the scripts directory on the Python path, this example bakes one local axis on a fitted pose bone. The input tracks start at the same frame. Use a single rotation mode throughout the action.
+
+```python
+from joint_dynamics import driven_joint
+
+fps = scene.render.fps / scene.render.fps_base
+angles = driven_joint(neck_targets, fps, frequency=3, damping=0.68,
+                      limits=(-0.45, 0.55), parent=chest_angles, carry=0.3)
+neck.rotation_mode = "XYZ"
+for frame, angle in enumerate(angles, start=first_frame):
+    neck.rotation_euler.x = angle
+    neck.keyframe_insert(data_path="rotation_euler", index=0, frame=frame)
+```
+
+[The motor](../scripts/joint_dynamics.py) integrates one axis at a time. For a pendulum with zero pointing down, set gravity to gravitational acceleration divided by effective length in matching units. Pins map zero-based sample indices to local angles and clear angular velocity. A pinned angle alone cannot hold a moving limb in world space. Use IK or measured contact corrections after the bake. Check the actual sole and tread, fingertips and grip, or seat and hips through approach, loading and release. For uncontrolled falls or interacting bodies, simulate constrained rigid proxies with collision shapes, transfer the result to the rig and bake it.
+
+Review a fixed-camera pass without captions at normal speed and in slow motion. Verify distinct joint timing, stable supports, readable expressions and a clean settle. Check silhouette and texture seams at maximum excursion. Compare matching frames with the earlier performance when revising a shot. Recheck contacts with the final camera and sound.
+
 ## Inspect the result
 
 Check the action with sound and text off first. Can you tell what moved, what caused it and what changed? Scrub the frames either side of every cut, impact, grip and release. Confirm camera continuity, stable scale, clean silhouettes and credible contact. Compare the saved scene with the final composite at those frames. Review the export at phone size with audio on.

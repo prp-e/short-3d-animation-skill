@@ -37,6 +37,8 @@ Use recognizable proportions, expressive faces, tactile materials, strong silhou
 
 Use [rigging helpers](scripts/rigging.py) or equivalent Blender controls. Weight deforming characters to anatomical skeletons. Rig rigid components around working joints and constrain moving attachments. Animate pose, eye focus, breathing, follow-through and reactions as appropriate. Show approach, contact, force transfer, release and settling in world space. Animate the mechanisms, supporting props and relevant environmental responses, even in close-ups.
 
+For character motion, default to [active ragdoll performance](references/direction.md#active-ragdoll-performance). Block the weight shift and contact poses, bake independent joint responses, correct planted contacts and check the result with a fixed camera before adding camera motion.
+
 ## Review and deliver
 
 Map cue onsets to frame `1 + round(seconds * fps)`. Use camera markers, deliberate lens changes, tracking and focus shifts to reveal the action. Render [review frames](scripts/review.py) around each cut and contact. Check for drifting feet, hovering props, intersections, missed eyelines, abrupt scale changes and hidden causes. Preview the motion at speed with narration. Fix failures before full rendering.
