@@ -62,3 +62,42 @@ def check_sources(scene, labels):
     missing = set(labels) - checked
     if missing:
         raise ValueError(f"Missing reconstructed subjects: {sorted(missing)}")
+
+
+def register_rebuild(source, model):
+    """Link a newly modeled Blender surface to one verified TripoSR part."""
+    if source.type != "MESH" or model.type != "MESH" or source.data == model.data:
+        raise ValueError("Build a separate mesh for the animated surface")
+    if not model.data.polygons or model.get("rebuild_source") or source.get("rebuild_source"):
+        raise ValueError("Expected an imported source and an unregistered surface")
+    if any(key not in source for key in ("subject", "reference", "image_sha256", "mesh_sha256")):
+        raise ValueError("Import the source with import_subject first")
+    if model.parent == source:
+        raise ValueError("Keep the rig independent of the hidden source")
+    for key in ("subject", "reference", "image_sha256", "mesh_sha256"):
+        model[key] = source[key]
+    model["rebuild_source"] = source
+    source.hide_render = True
+    source.hide_set(True)
+    return model
+
+
+def check_rebuilds(scene, labels):
+    """Check links after reopening. Inspect rendered likeness and motion separately."""
+    labels = set(labels)
+    check_sources(scene, labels)
+    missing = labels.copy()
+    for model in scene.objects:
+        label = model.get("subject")
+        if label not in labels or "rebuild_source" not in model:
+            continue
+        src = model.get("rebuild_source")
+        if (not src or scene.objects.get(src.name) != src or not src.hide_render
+                or src.type != "MESH" or model.type != "MESH"
+                or src.data == model.data or not model.data.polygons
+                or any(src.get(k) != model.get(k) for k in
+                       ("subject", "reference", "image_sha256", "mesh_sha256"))):
+            raise ValueError(f"Broken reconstruction link for {model.name}")
+        missing.discard(label)
+    if missing:
+        raise ValueError(f"Missing rebuilt surfaces for {sorted(missing)}")

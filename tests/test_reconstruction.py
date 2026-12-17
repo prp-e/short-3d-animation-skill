@@ -15,7 +15,7 @@ except ImportError:
 @unittest.skipUnless(bpy, "Install bpy for the Blender import test")
 class Reconstruction(unittest.TestCase):
     def test_packed_sources_and_motion(self):
-        from reconstruction import import_subject, check_sources
+        from reconstruction import import_subject, check_sources, register_rebuild, check_rebuilds
         from rigging import key
 
         with tempfile.TemporaryDirectory() as folder:
@@ -34,14 +34,27 @@ class Reconstruction(unittest.TestCase):
             lamp, = import_subject("Lamp", png, root / "test.glb")
             self.assertNotEqual(switch, lamp)
             self.assertIn(original.name, bpy.context.scene.objects)
-            key(switch, "location", [(1, (0, 0, 0)), (5, (0, 0, -.05))])
-            name = switch.name
+            with self.assertRaises(ValueError):
+                register_rebuild(switch, switch.copy())
+            bpy.ops.mesh.primitive_cube_add()
+            rebuilt = register_rebuild(switch, bpy.context.object)
+            self.assertTrue(switch.hide_render)
+            self.assertFalse(rebuilt.hide_render)
+            key(rebuilt, "location", [(1, (0, 0, 0)), (5, (0, 0, -.05))])
+            name = rebuilt.name
             dest = str(root / "set.blend")
             bpy.ops.wm.save_as_mainfile(filepath=dest)
             png.unlink()
             bpy.ops.wm.open_mainfile(filepath=dest)
             scene = bpy.context.scene
             check_sources(scene, {"Switch", "Lamp"})
+            check_rebuilds(scene, {"Switch"})
+            with self.assertRaises(ValueError):
+                check_rebuilds(scene, {"Lamp"})
+            model = scene.objects[name]
+            model["mesh_sha256"] = "changed"
+            with self.assertRaises(ValueError):
+                check_rebuilds(scene, {"Switch"})
             with self.assertRaises(ValueError):
                 check_sources(scene, {"Sofa"})
             scene.frame_set(5)
