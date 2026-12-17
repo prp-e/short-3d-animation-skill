@@ -13,6 +13,8 @@ For character-led shorts, start with the [character performance reference](refer
 
 ## Direct the action
 
+For a supplied video, [study its motion](references/direction.md#study-motion-before-blocking) before blocking. Use the linked public example for shot rhythm and material response when appropriate.
+
 Open mid-action on a surprising physical detail. Establish where it happens, push in to reveal the cause, then show its consequence and a reaction. Anchor each cut on a spoken verb or visual reveal. Use a cutaway or scale change when the mechanism is hidden. Keep a familiar landmark or match the direction of motion across the cut.
 
 Write [timed speech](examples/story.json) in seconds. Generate and listen to the voice before final animation, then adjust the cue windows. If given a recording to preserve, align to its actual words and reuse it. Check specialized claims and mark fictional biography as fiction.

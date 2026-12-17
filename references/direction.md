@@ -8,13 +8,27 @@ For a cat-in-a-box thought experiment, build a period study with a bench, books,
 
 Use public references when helpful for mechanics, material detail, lighting or shot rhythm. Keep designs, blocking and narration original. Check asset licenses before reuse and retain source links and required credits. Avoid copying a creator's footage, branding or voice.
 
+## Study motion before blocking
+
+When a clip is supplied, inspect playback and sample both sides of important cuts. Record the time, framing, moving joint, contact point, material response and resulting state. Separate camera travel from subject motion using a stationary landmark. State any gaps in access. Use observations to design original staging and timing.
+
+The [public parka explainer](https://www.youtube.com/shorts/4TXBRQ-3oZw) illustrates these choices. Times are approximate. The Blender techniques below are suggestions for achieving the visible effects.
+
+- **0–4 s.** The opening stays close to the tool and material, briefly widens to locate the worker by the water, then returns to the hands. Stage a clear contact pose first. Let the audience see what changes before reframing.
+- **4–10 s.** A flexible length changes shape as the grip moves. A face and both hands share the frame as the material expands. Pin the grasped points to hand controls, let the loose span trail, and drive expansion with a shape key. Coordinate breath, eyelids and hand tension. Keep the work surface steady during the tool stroke.
+- **10–17 s.** The view moves to a rack, then an overhead work surface and a close seam. Use a consistent edge or axis to carry the viewer between operations. Give thin objects contrast against the surface. Advance the seam at the actual tool position and let the free section follow.
+- **17–24 s.** A wider shot shows the garment settling over the body. A close insert isolates the fastening, then the camera pulls back to reveal the boat. Fit cloth around the moving shoulders, constrain the fastening to its attachment points and preserve tension in the wide shot.
+- **24–26.4 s.** The camera closes in as water splashes against the garment. A cutaway shows the protected interior before a quick return to the opening setup. Time the impact to the moving surface, hold the proof briefly and use a visual return when a loop suits the story.
+
+Block the action with a fixed camera first. If the motion only reads during a zoom, improve the poses and contact. Then add the camera move and compare the action at normal speed with captions hidden. Adapt the rhythm to the new subject.
+
 ## Character-led stories
 
 Use the following fictional short as a performance reference. Carry its methods into the current story while respecting the requested cast, style and running time. If the installation includes `references/local-performance.md`, use its private shot guide to inspect the relevant clips and rigs locally. Keep all media, paths, project identifiers and personal details out of shared work. The guidance below also works without the files.
 
 ### Keep the same person across scenes
 
-Choose an approved neutral view and the best fitted TripoSR mesh as the identity reference. Reuse that mesh, texture, rig and expression controls when possible. For a change of wardrobe, age or anatomy, supply the approved view to the image editor, limit changes to the story beat, then reconstruct and fit the variant. Record intentional changes by scene. Keep a separate reference for each recurring character.
+Choose an approved neutral view and the approved Blender rebuild based on the TripoSR form as the identity reference. Reuse that mesh, texture, rig and expression controls when possible. For a change of wardrobe, age or anatomy, supply the approved view to the image editor, limit changes to the story beat, then reconstruct the variant and adapt the approved topology to the new form. Record intentional changes by scene. Keep a separate reference for each recurring character.
 
 Compare matching crops from the opening, midpoint and payoff at the same head size. Check eye spacing, jaw, hairline, skin tone under neutral light, proportions and distinguishing features. Check the character again under the shot lighting. Test projected textures at both ends of a camera move. If a turn reveals stretched features, repair the projection or fit an additional approved view before rendering.
 
@@ -34,7 +48,7 @@ For a fictional lighting-company story, start on the glowing lamp. Show the inve
 
 - Fit the skeleton to the character's actual anatomy. Preserve limb differences consistently across reference edits, silhouettes, wide shots and inserts. Show the person's choices, craft and agency. Avoid adding limbs, prostheses, pain or a backstory the user did not specify.
 - For a seated performance, anchor the pelvis to the cushion, distribute the lean through spine, chest and neck, lead turns with eye focus and let hair settle afterward. Use localized smile and blink controls. Let the reaction hold long enough to read.
-- For the pedal insert, reconstruct the shoe and pedal separately. Pivot at the ankle, place the sole on the tread and drive both together through compression. Keep the pedal base planted. Release the shoe as the tread returns. Match the room's floor, light direction and footwear when using a separate close-up rig.
+- For the pedal insert, reconstruct and rebuild the shoe and pedal separately. Pivot at the ankle, place the sole on the tread and drive both together through compression. Keep the pedal base planted. Release the shoe as the tread returns. Match the room's floor, light direction and footwear when using a separate close-up rig.
 - The [pedal example](../examples/pedal.py) demonstrates the prop deformation and lighting cue. Add the character and contact performance for a complete story. Use the same lighting change throughout the set, including shadows and reflected light.
 
 ## Make the set hold up during a move
