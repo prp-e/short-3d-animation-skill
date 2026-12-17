@@ -2,7 +2,7 @@
 
 Turn a photo or an idea into a narrated Blender short with a matching subtitle track.
 
-The default workflow turns studio-style character and prop renders into TripoSR shape guides. Build fresh Blender models over those guides, then rig and animate them in a furnished set. The direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
+The [character studio](references/character-studio.md) coordinates seven specialist skills through one request. Start new humans in MPFB, sculpt and rig with Rigify, then test five seconds of acting before production. The direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
 
 Codex adapts the set, controls and animation to each story. The [Blender helpers](scripts/rigging.py) handle mechanical chains, hinge pivots, skin binding and camera moves. Organic characters still need fitted bones, vertex weights and performance animation.
 
@@ -40,7 +40,7 @@ You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV w
 
 ## Default production workflow
 
-Use supplied images to preserve identity in isolated transparent 3D renders. Run TripoSR on each character, animal, featured object and prominent furnishing. Rebuild each model with new topology in Blender, transfer textures and rig the rebuild. Stage them in a furnished environment, animate physical contact, light the response and cut to the reaction. See [reconstruction and fitting](references/reconstruction.md) and [character direction](references/direction.md).
+Use supplied images to preserve identity in isolated transparent 3D renders. Optionally run TripoSR for shape guides. Rebuild selected assets with new topology in Blender, transfer textures and rig the rebuild. Stage them in a furnished environment, animate physical contact, light the response and cut to the reaction. See [reconstruction and fitting](references/reconstruction.md) and [character direction](references/direction.md).
 
 ### Reconstruct the subjects
 
@@ -55,7 +55,7 @@ For a compatible custom runner that accepts `--out` and `--resolution` and write
 
 ### Rig and stage
 
-Character shots use [active ragdoll animation](references/direction.md#active-ragdoll-performance) by default. A [Python helper](scripts/joint_dynamics.py) adds bounded follow-through to posed joints. Bake the result into Blender for playback without an add-on.
+Start with key poses or cleaned motion capture. Add [secondary motion](references/direction.md#active-ragdoll-performance) where it supports the acting. A [Python helper](scripts/joint_dynamics.py) adds bounded follow-through to posed joints. Bake the result into Blender for playback without an add-on.
 
 [The pedal example](examples/pedal.py) takes two real reconstructions. It fits each single-mesh asset to the room, deforms the raised tread, changes the lamp spill and cuts between the room and the control. This direct deformation example demonstrates timing only. Production uses a fresh Blender rebuild. It is a silent six-second prop exercise at 720 × 1280. Start in a fresh Blender process because the script resets the open scene.
 
