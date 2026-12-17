@@ -1,8 +1,10 @@
 # From a reference to a performance
 
+Use this route only for selected reconstruction assets. For character bases and direct modeling follow the [character studio](character-studio.md).
+
 ## Plan the assets before generating images
 
-List each character, animal, featured prop and prominent furnishing alongside its PNG, TripoSR output, Blender object, control and proof frame. For example, a tabby needs a fitted spine and eyes, a box needs a hinged lid and a meter needs a moving pointer. The camera plan tells you which sides must withstand close inspection. Keep this list in the production workspace.
+List each selected asset alongside its PNG, TripoSR output, Blender object, control and proof frame. For example, a tabby needs a fitted spine and eyes, a box needs a hinged lid and a meter needs a moving pointer. The camera plan tells you which sides must withstand close inspection. Keep this list in the production workspace.
 
 Generate one high-resolution transparent PNG per distinct subject. Include the whole silhouette and a margin. Use soft even light, a relaxed pose, separated limbs and an angle that shows the important surfaces. Avoid cast shadows on an invisible floor, cropped feet, text and overlapping objects. Give a person, seat and control separate images even when they will touch. Generate an environment design for spatial continuity when helpful. Build its foreground, furniture and contact surfaces in 3D.
 

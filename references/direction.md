@@ -28,7 +28,7 @@ Use the following fictional short as a performance reference. Carry its methods 
 
 ### Keep the same person across scenes
 
-Choose an approved neutral view and the approved Blender rebuild based on the TripoSR form as the identity reference. Reuse that mesh, texture, rig and expression controls when possible. For a change of wardrobe, age or anatomy, supply the approved view to the image editor, limit changes to the story beat, then reconstruct the variant and adapt the approved topology to the new form. Record intentional changes by scene. Keep a separate reference for each recurring character.
+Choose an approved neutral view and the approved Blender character as the identity reference. Reuse that mesh, texture, rig and expression controls when possible. For a change of wardrobe, age or anatomy, supply the approved view to the image editor, limit changes to the story beat, then model the variant and adapt the approved topology to the new form. Record intentional changes by scene. Keep a separate reference for each recurring character.
 
 Compare matching crops from the opening, midpoint and payoff at the same head size. Check eye spacing, jaw, hairline, skin tone under neutral light, proportions and distinguishing features. Check the character again under the shot lighting. Test projected textures at both ends of a camera move. If a turn reveals stretched features, repair the projection or fit an additional approved view before rendering.
 
@@ -69,7 +69,7 @@ Import [rigging.py](../scripts/rigging.py) in a project-specific Blender script.
 
 ## Active ragdoll performance
 
-Use an active ragdoll pass by default for character motion. Block purposeful poses first, then let individual joints lag, overshoot and settle according to their mass and support. Match the degree of exaggeration to the story. Keep a quiet reaction subtle. For a broad action, make the preparation and change of direction clear in silhouette.
+Use this optional secondary pass after blocking the acting or when the user requests ragdoll motion. Block purposeful poses first, then let individual joints lag, overshoot and settle according to their mass and support. Match the degree of exaggeration to the story. Keep a quiet reaction subtle. For a broad action, make the preparation and change of direction clear in silhouette.
 
 1. Fit the skeleton to the rebuilt anatomy. Establish the seat or planted feet, pelvis and spine. Separate the chest, clavicles, neck, head and visible limb joints. Give each performer independent controls, including during an embrace. Check the skin at extreme bends. Reserve shape keys for local expressions and corrective deformation.
 2. Block the shift of weight, leading gesture, contact, recoil and recovery. Let the gaze anticipate a turn and the shoulders counterbalance it. Pause where a decision lands. Avoid rotating every bone by a fraction of one curve. Give hair, clothing and hanging props their own delayed response.
