@@ -2,7 +2,7 @@
 
 Turn a photo or an idea into a narrated Blender short with a matching subtitle track.
 
-The default workflow turns generated images into TripoSR meshes and animates them in a furnished Blender set. The direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
+The default workflow turns studio-style character and prop renders into TripoSR shape guides. Build fresh Blender models over those guides, then rig and animate them in a furnished set. The direction is inspired by Zack D Films. Stage an original scene, reveal the mechanism in close-up and follow its physical consequences. Characters, props, lights and cameras share one 3D space. See the [directing notes](references/direction.md) for examples.
 
 Codex adapts the set, controls and animation to each story. The [Blender helpers](scripts/rigging.py) handle mechanical chains, hinge pivots, skin binding and camera moves. Organic characters still need fitted bones, vertex weights and performance animation.
 
@@ -40,7 +40,7 @@ You can skip Kokoro by supplying any TTS engine's full-duration 16-bit PCM WAV w
 
 ## Default production workflow
 
-Generate isolated transparent PNGs first. Run TripoSR on each character, animal, featured object and prominent furnishing. Fit and rig those same meshes in Blender. Stage them in a furnished environment, animate physical contact, light the response and cut to the reaction. See [reconstruction and fitting](references/reconstruction.md) and [character direction](references/direction.md).
+Use supplied images to preserve identity in isolated transparent 3D renders. Run TripoSR on each character, animal, featured object and prominent furnishing. Rebuild each model with new topology in Blender, transfer textures and rig the rebuild. Stage them in a furnished environment, animate physical contact, light the response and cut to the reaction. See [reconstruction and fitting](references/reconstruction.md) and [character direction](references/direction.md).
 
 ### Reconstruct the subjects
 
@@ -55,7 +55,7 @@ For a compatible custom runner that accepts `--out` and `--resolution` and write
 
 ### Rig and stage
 
-[The pedal example](examples/pedal.py) takes two real reconstructions. It fits each single-mesh asset to the room, deforms the raised tread, changes the lamp spill and cuts between the room and the control. This is a silent six-second prop exercise at 720 × 1280. Start in a fresh Blender process because the script resets the open scene.
+[The pedal example](examples/pedal.py) takes two real reconstructions. It fits each single-mesh asset to the room, deforms the raised tread, changes the lamp spill and cuts between the room and the control. This direct deformation example demonstrates timing only. Production uses a fresh Blender rebuild. It is a silent six-second prop exercise at 720 × 1280. Start in a fresh Blender process because the script resets the open scene.
 
 ```text
 blender -b --python-exit-code 1 -P examples/pedal.py -- ../film/lamp.png ../film/lamp/0/mesh.glb ../film/pedal.png ../film/pedal/0/mesh.glb ../film/scene.blend
@@ -64,7 +64,7 @@ blender -b --python-exit-code 1 -P scripts/review.py -- ../film/scene.blend ../f
 
 With standalone bpy, run the Python scripts directly using the same arguments after `--`. The sample assumes Z up, a lamp facing the camera and a pedal running along Y before a −90° turn. Adjust `--lamp-yaw` and `--pedal-yaw` in degrees to suit the input. Check the hinge, cord attachment, feet and table contact before rendering. For multi-part objects, import the entire hierarchy with [import_subject](scripts/reconstruction.py) and fit each control in your scene script.
 
-For a full film, add the reconstructed character, rig the body and synchronize the action to the recorded narration. Use the user's resolution and duration or the skill defaults. The separate [stage helper](scripts/stage.py) is only for inspecting one mesh in a fresh session.
+For a full film, use rebuilt characters and props, rig the body and synchronize the action to the recorded narration. Use the user's resolution and duration or the skill defaults. The separate [stage helper](scripts/stage.py) is only for inspecting one mesh in a fresh session.
 
 ### Narrate and export
 

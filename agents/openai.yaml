@@ -1,4 +1,4 @@
 interface:
   display_name: "Short 3D Animation Skill"
-  short_description: "Generate images and animate TripoSR meshes in Blender"
-  default_prompt: "Use $short-3d-animation-skill to make a 30-second vertical 3D explainer by generating images, reconstructing the subjects with TripoSR, then rigging and animating those meshes in a furnished Blender set with narration and captions."
+  short_description: "Rebuild and animate TripoSR subjects in Blender"
+  default_prompt: "Use $short-3d-animation-skill to make a 30-second vertical 3D explainer by generating studio-style 3D renders, reconstructing with TripoSR, then modeling fresh meshes in Blender and rigging and animating them in a furnished Blender set with narration and captions."
